@@ -21,7 +21,7 @@ Spilo's setup assumes that you've correctly configured a load balancer (HAProxy,
 
 **Available container registry and image architectures**
 
-Spilo images are made available in the GitHub container registry (ghcr.io). Images are build and published as linux/amd64 and linux/arm64 on tag. For PostgreSQL version 14 currently availble images can be found here: https://github.com/zalando/spilo/pkgs/container/spilo-14
+Spilo images are made available in the GitHub container registry (ghcr.io). Images are built and published as linux/amd64 and linux/arm64 on tag. For PostgreSQL version 14 currently availble images can be found here: https://github.com/zalando/spilo/pkgs/container/spilo-14
 
 
 How to Build This Docker Image
@@ -42,7 +42,7 @@ There are a few build arguments defined in the Dockerfile and it is possible to 
 - TIMESCALEDB_TOOLKIT=true # set to false to skip installing toolkit with timescaledb community edition. Only relevant when TIMESCALEDB_APACHE_ONLY=false
 - ADDITIONAL_LOCALES= # additional UTF-8 locales to build into image (example: "de_DE pl_PL fr_FR")
 
-Run the image locally after build:
+Run the image locally after building:
 
     $ docker run -it your-spilo-image:$YOUR_TAG
 
@@ -70,6 +70,19 @@ Once you have created a database and roles for your application, you can connect
 
     psql -h myfirstspilo.example.com -p 5432 -U wow_app -d wow
     psql -d "postgresql://myfirstspilo.example.com:5432/wow?user=wow_app"
+
+Troubleshooting Connection Issues
+---------------------------------
+
+If you encounter authentication errors like:
+
+``FATAL: no pg_hba.conf entry for host...``
+
+This means your connection is blocked by PostgreSQL's firewall rules (pg_hba.conf).
+
+**Quick fix:** Set environment variable ``ALLOW_NOSSL=true`` when running the container, or use SSL connections.(Less secure but works)
+
+**Proper fix:** Configure custom pg_hba rules via Spilo's configuration options.
 
 Configuration
 -------------
